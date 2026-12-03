@@ -1,0 +1,54 @@
+name: Grid dashboard
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "13,43 * * * *"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: grid-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyarrow deltalake pandas numpy lxml tzdata
+      - name: Ingest public observations into Delta
+        id: refresh
+        continue-on-error: true
+        run: python grid/live.py --lake live-lake
+      - name: Issue next-day regional outlook when full history is available
+        continue-on-error: true
+        run: python grid/outlook.py
+      - name: Retain last successful observation batch
+        if: steps.refresh.outcome == 'success'
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add docs/data/live.json live-lake/
+          if test -f history/recent-zones.csv; then git add history/recent-zones.csv; fi
+          if test -f docs/data/outlook.json; then git add docs/data/outlook.json; fi
+          if ! git diff --cached --quiet; then git commit -m "Update public grid observations"; git push; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Report upstream ingestion failure
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1
+

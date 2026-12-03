@@ -1,0 +1,15 @@
+metric,value,notes
+evaluation_scope,in_sample_full_year,Model trained and scored on the same full-year data
+regression_R2,0.9322903167188847,"In-sample, full year"
+regression_RMSE,1979.0992575289126,Units follow source spreadsheet
+regression_MAE,1099.0316940807402,Units follow source spreadsheet
+classification_AUC_ROC,0.7168530505711073,"In-sample, full year"
+classification_accuracy,0.9331848806668951,"In-sample, full year"
+anomaly_precision,0.3771892353695002,Positive class: statistical anomaly
+anomaly_recall,0.37566475218038714,Positive class: statistical anomaly
+anomaly_F1,0.3764254502824257,Positive class: statistical anomaly
+always_normal_accuracy,0.9463172319287427,Simple comparator
+true_positive,1766,"In-sample, full year"
+false_positive,2916,"In-sample, full year"
+false_negative,2935,"In-sample, full year"
+true_negative,79953,"In-sample, full year"

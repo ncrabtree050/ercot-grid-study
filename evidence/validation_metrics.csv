@@ -1,0 +1,15 @@
+metric,value,notes
+train_end_exclusive,2025-10-01 00:00:00,Training records have earlier timestamps
+regression_R2,0.8735831586533261,Oct-Dec holdout
+regression_RMSE,2435.266038170019,Units follow source spreadsheet
+regression_MAE,1373.8439402634738,Units follow source spreadsheet
+classification_AUC_ROC,0.8065466613247488,Oct-Dec holdout
+classification_accuracy,0.8891659111514053,Oct-Dec holdout
+anomaly_precision,0.4049394221808015,Positive class: statistical anomaly
+anomaly_recall,0.4266077565046637,Positive class: statistical anomaly
+anomaly_F1,0.41549127420511595,Positive class: statistical anomaly
+always_normal_accuracy,0.9076609247506799,Simple comparator
+true_positive,869,Oct-Dec holdout
+false_positive,1277,Oct-Dec holdout
+false_negative,1168,Oct-Dec holdout
+true_negative,18746,Oct-Dec holdout

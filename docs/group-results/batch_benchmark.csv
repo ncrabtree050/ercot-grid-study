@@ -1,0 +1,7 @@
+stage,elapsed_seconds,notes
+excel_ingestion,6.62,Includes reading Excel and Spark row count
+weather_retrieval,6.85,Includes external API calls
+weather_energy_join,13.95,Spark join and quality checks
+analysis_and_training,281.86,Anomalies and both ML models
+csv_export,62.06,Includes validation actions and exports
+end_to_end_batch,371.34,"Includes API latency, not streaming latency"

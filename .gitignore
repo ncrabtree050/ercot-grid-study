@@ -1,0 +1,11 @@
+*.env
+.env*
+*.pbix
+*.xlsx
+.venv/
+__pycache__/
+*.pyc
+outputs/
+ercot_pipeline_outputs/
+spark-warehouse/
+artifacts/
