@@ -55,5 +55,5 @@ The Spark path distributes feature rows across four partitions and fits a separa
 
 [ERCOT hourly load archive](https://www.ercot.com/gridinfo/load/load_hist) · [ERCOT fuel mix](https://www.ercot.com/gridinfo/generation) · [Historical temperature and load mirror](https://github.com/uzzal2200/-Electricity-Load-Forecasting-/tree/e28056115a05c9dee505cdbba836030e66e1ac19/Data) · [Historical fuel workbook mirror](https://github.com/lukektan917/AC209a-Carbon-Intensity/tree/601478b77576b68825f347f1d6a4a980b63cd094/clara/raw) · [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) · [ERCOT live demand](https://www.ercot.com/gridmktinfo/dashboards/supplyanddemand)
 
-AI assistance supported retrieval, analysis, implementation, visual design and drafting. The report identifies source changes, the train/test split, the physical limits of regional supply allocation, and the execution evidence behind each claim. We take responsibility for reviewing and presenting our work.
+AI assistance supported Analysis and Visual design.
 
