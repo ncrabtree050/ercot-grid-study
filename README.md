@@ -2,7 +2,7 @@
 
 We study two questions with ERCOT and weather data. How accurately can we forecast regional demand a day ahead? How well do generation models flag unusual output by fuel?
 
-[Open the project website](https://ncrabtree050.github.io/ercot-grid-study/) | [Open the interactive dashboard](https://ncrabtree050.github.io/ercot-grid-study/dashboard.html) | [Our generation results](docs/group-results/) | [Report](docs/ercot-report.pdf) | [Slides](docs/ercot-presentation.pptx)
+[Open the project website](https://ncrabtree050.github.io/ercot-grid-study/) | [Open the interactive dashboard](https://ncrabtree050.github.io/ercot-grid-study/dashboard.html) | [Our generation results](docs/group-results/) | [Report](docs/big-data-benchmark-report.docx) | [Slides](docs/ercot-presentation.pptx)
 
 In 2025, our 24-hour-ahead model cut the average regional demand error from **706 to 428 MW** against repeating last week. During the statewide peak hour, the North Central estimate still fell about **3,002 MW short**. The dashboard lets you inspect both results, change zones, and explore a renewable supply scenario.
 
@@ -16,7 +16,7 @@ In 2025, our 24-hour-ahead model cut the average regional demand error from **70
 | Distributed analytics | Original Spark SQL and MLlib random forests; separate partitioned MLlib solver for day-ahead autoregression | [Historical Spark pipeline](train_holdout.py), [forecast pipeline](grid/forecast.py), [original measured timings](evidence/batch_benchmark.csv) |
 | Storage and features | Date-partitioned Delta feature table; UTC target and issue time, region, lagged weather/load and calendar features | [Delta builder and key checks](grid/lake.py); class ZIP includes an eight-version, 559,488-row physical snapshot |
 | Continuous batch and serving | Scheduled fetch of actual demand and weather; Delta merge by interval, persisted output, static Pages deployment | [Refresh code](grid/live.py), [Pages workflow](.github/workflows/pages.yml), [dashboard](docs/index.html) |
-| Benchmarking | One full Spark run and three repeated local aggregation scales, including 5.02 GiB of logical input | [Raw trial timings](history/benchmark.json), [report](docs/ercot-report.pdf) |
+| Benchmarking | One full Spark run and three repeated local aggregation scales, including 5.02 GiB of logical input | [Raw trial timings](history/benchmark.json), [report](docs/big-data-benchmark-report.docx) |
 | Communication | Ten-slide talk with presenter notes, written report, visual replay, class demo | [Project plan](PROJECT_PLAN.md) and links above |
 
 ## Reproduce the results
@@ -55,5 +55,5 @@ The Spark path distributes feature rows across four partitions and fits a separa
 
 [ERCOT hourly load archive](https://www.ercot.com/gridinfo/load/load_hist) · [ERCOT fuel mix](https://www.ercot.com/gridinfo/generation) · [Historical temperature and load mirror](https://github.com/uzzal2200/-Electricity-Load-Forecasting-/tree/e28056115a05c9dee505cdbba836030e66e1ac19/Data) · [Historical fuel workbook mirror](https://github.com/lukektan917/AC209a-Carbon-Intensity/tree/601478b77576b68825f347f1d6a4a980b63cd094/clara/raw) · [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) · [ERCOT live demand](https://www.ercot.com/gridmktinfo/dashboards/supplyanddemand)
 
-AI assistance supported Analysis and Visual design.
+AI assistance supported retrieval, analysis, implementation, visual design and drafting. The report identifies source changes, the train/test split, the physical limits of regional supply allocation, and the execution evidence behind each claim. We take responsibility for reviewing and presenting our work.
 
