@@ -17,7 +17,7 @@ In 2025, our 24-hour-ahead model cut the average regional demand error from **70
 | Storage and features | Date-partitioned Delta feature table; UTC target and issue time, region, lagged weather/load and calendar features | [Delta builder and key checks](grid/lake.py); class ZIP includes an eight-version, 559,488-row physical snapshot |
 | Continuous batch and serving | Scheduled fetch of actual demand and weather; Delta merge by interval, persisted output, static Pages deployment | [Refresh code](grid/live.py), [Pages workflow](.github/workflows/pages.yml), [dashboard](docs/index.html) |
 | Benchmarking | One full Spark run and three repeated local aggregation scales, including 5.02 GiB of logical input | [Raw trial timings](history/benchmark.json), [report](docs/big-data-benchmark-report.docx) |
-| Communication | Ten-slide talk with presenter notes, written report, visual replay, class demo | [Project plan](PROJECT_PLAN.md) and links above |
+| Communication | 14-slide group presentation, written report, visual replay, class demo | [Project plan](PROJECT_PLAN.md) and links above |
 
 ## Reproduce the results
 
